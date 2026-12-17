@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trabajos">
+  <title>Trabajos</title>
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/fuentes.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Menú de navegación. Los enlaces son relativos a esta carpeta. -->
+  <nav class="navbar site-nav" aria-label="Navegación principal">
+    <div class="container-fluid">
+      <button class="navbar-toggler ms-auto" type="button" aria-controls="menu-principal" aria-expanded="false"
+        aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="navbar-collapse justify-content-end" id="menu-principal">
+        <div class="navbar-nav">
+          <a class="nav-link" href="../index.html">Inicio</a>
+          <a class="nav-link" href="../paginas/sobre-mi.html">Sobre mi</a>
+          <a class="nav-link active" href="../paginas/trabajos.html" aria-current="page">Trabajos previos</a>
+          <a class="nav-link" href="../paginas/el-tiempo.html">El tiempo (Demo reel)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main id="contenido">
+    <section class="lienzo trabajos">
+      <img class="foto portada-trabajos" src="../img/portada-revista.jpg" alt="portada revista">
+      <div class="texto leyenda-portada">Portada de revista</div>
+      <div class="texto titulo-trabajos">TRABAJOS</div>
+      <div class="texto subtitulo-trabajos">PREVIOS</div>
+      <div class="texto leyenda-video">Lo que dejamos salir</div>
+      <div class="video-stage">
+        <video class="video" controls autoplay muted preload="metadata" playsinline poster="../img/portada-revista.jpg"
+          aria-label="Lo que dejamos salir">
+          <source src="../video/lo-que-dejamos-salir.mp4" type="video/mp4">
+          Tu navegador no admite la reproducción de vídeo.
+        </video>
+        <button class="video-poster" type="button" aria-label="Reproducir Lo que dejamos salir" data-video-play>
+          <img src="../img/portada-revista.jpg" alt="">
+          <span class="video-play-icon" aria-hidden="true"></span>
+        </button>
+        <p class="video-status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

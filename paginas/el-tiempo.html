@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="El Tiempo">
+  <title>El Tiempo</title>
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/fuentes.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <!-- Hola Robert, como buen curioso que eres espero que estés leyendo este comentario.
+    Los comentarios no son visibles en el navegador ni tienen ningún efecto sobre el contenido,
+    pero son útiles sobremanera para documentar el código.
+    Te animo a crear un nuevo archivo de nombre tiempo.css, situarlo en la carpeta css 
+    y trasladar allí el código que sigue a estas líneas.-->
+  <style>
+    .lienzo.tiempo {
+      --ratio: 1348/880;
+      transform: translateY(-10em);
+    }
+
+    .lienzo.tiempo>.foto:nth-of-type(1) {
+      left: 5.62%;
+      top: 58.41%;
+      width: 36.83%;
+      height: 37.50%;
+    }
+
+    .lienzo.tiempo>.foto:nth-of-type(2) {
+      left: 57.54%;
+      top: 58.41%;
+      width: 36.83%;
+      height: 37.50%;
+    }
+
+    .lienzo.tiempo>.texto {
+      left: 73.72%;
+      top: 34.80%;
+      width: 13.50%;
+      font-size: clamp(16px, 2.671vw, 43.2px);
+      font-family: Texto, serif;
+    }
+  </style>
+  <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header>
+    <!-- Menú de navegación. Los enlaces son relativos a esta carpeta. -->
+    <nav class="navbar site-nav" aria-label="Navegación principal">
+      <div class="container-fluid">
+        <button class="navbar-toggler ms-auto" type="button" aria-controls="menu-principal" aria-expanded="false"
+          aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse justify-content-end" id="menu-principal">
+          <div class="navbar-nav">
+            <a class="nav-link" href="../index.html">Inicio</a>
+            <a class="nav-link" href="../paginas/sobre-mi.html">Sobre mi</a>
+            <a class="nav-link" href="../paginas/trabajos.html">Trabajos previos</a>
+            <a class="nav-link active" href="../paginas/el-tiempo.html" aria-current="page">El tiempo (Demo reel)</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="contenido" class="site-main">
+    <section class="lienzo tiempo" aria-labelledby="titulo-el-tiempo">
+      <h1 id="titulo-el-tiempo" class="visually-hidden">El Tiempo</h1>
+      <img class="foto" src="../img/semaforo.jpg" alt="semaforo">
+      <img class="foto" src="../img/escuela.jpg" alt="escuela">
+      <div class="texto">El Tiempo</div>
+      <div class="video-stage">
+        <video class="video" controls autoplay muted preload="metadata" playsinline aria-label="El Tiempo"
+          aria-describedby="titulo-el-tiempo">
+          <source src="../video/el-tiempo.mp4" type="video/mp4">
+          Tu navegador no admite la reproducción de vídeo.
+        </video>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

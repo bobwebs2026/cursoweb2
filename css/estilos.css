@@ -1,0 +1,496 @@
+/* Reglas comunes de accesibilidad y recursos. */
+/* Incluye el relleno y los bordes en el cálculo del tamaño de todos los elementos. */
+* {
+    box-sizing: border-box;
+}
+
+/* Suaviza el desplazamiento entre secciones; puede desactivarse según la preferencia del usuario. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Elimina el margen predeterminado del documento. */
+body {
+    margin: 0;
+}
+
+/* Muestra imágenes y vídeos como bloques y limita su ancho al de su contenedor. */
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+/* Hace que los enlaces hereden el color del texto circundante. */
+a {
+    color: inherit;
+}
+
+/* Resalta enlaces y botones cuando reciben el foco mediante el teclado. */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #1695d4;
+    outline-offset: 5px;
+}
+
+/* Mantiene oculto el enlace para saltar al contenido hasta que recibe foco. */
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 2000;
+    padding: .7rem 1rem;
+    background: white;
+    color: black;
+}
+
+/* Sitúa el enlace para saltar al contenido dentro de la pantalla al enfocarlo. */
+.skip-link:focus {
+    top: .5rem;
+}
+
+/* Da formato de marcador visible y legible a los recursos que faltan. */
+.missing-media {
+    display: grid;
+    place-content: center;
+    min-height: 220px;
+    padding: 1.5rem;
+    background: #e1e1e1;
+    color: #222;
+    border: 2px dashed #888;
+    text-align: center;
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+/* Permite que el texto largo del marcador se ajuste al espacio disponible. */
+.missing-media small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+/* Mantiene la navegación compacta y muestra sus enlaces en una capa desplegable. */
+.site-nav {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 12px;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    font: 24px/1.3 Interfaz, Arial, sans-serif;
+}
+
+.site-nav .container-fluid {
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.site-nav .navbar-toggler {
+    width: 44px;
+    height: 36px;
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 0;
+    color: #000;
+    box-shadow: none;
+}
+
+.site-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    position: relative;
+    background-image: none;
+}
+
+.site-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before,
+.site-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-top: 2px solid currentColor;
+}
+
+.site-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+    transform: rotate(45deg);
+}
+
+.site-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+    transform: rotate(-45deg);
+}
+
+.site-nav .navbar-collapse {
+    position: fixed;
+    inset: 56px 0 0;
+    z-index: 109;
+    display: flex;
+    flex-basis: auto;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 0 20px;
+    background: rgb(0 0 0 / 35%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.site-nav .navbar-collapse.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.site-nav .navbar-nav {
+    align-items: flex-end;
+}
+
+.site-nav .nav-link {
+    min-height: 65px;
+    padding: 12px 0 !important;
+    color: #111;
+    font: 24px/1.375 Interfaz, Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+    color: #111;
+    text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+    .site-nav .navbar-toggler {
+        display: none;
+    }
+
+    .site-nav .navbar-collapse {
+        position: static;
+        flex-basis: auto;
+        align-items: center;
+        padding: 0;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: none;
+    }
+
+    .site-nav .navbar-nav {
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(8px, 1.3vw, 20px);
+    }
+
+    .site-nav .nav-link {
+        min-height: 56px;
+        padding: 12px 0 !important;
+        font-size: clamp(16px, 1.65vw, 24px);
+    }
+}
+
+/* Da formato y separación al enlace para volver. */
+.return-link {
+    display: inline-block;
+    margin: 2rem 0;
+    font: 16px/1.4 Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Desactiva el desplazamiento suave para respetar la preferencia de movimiento reducido. */
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Elimina animaciones y transiciones cuando el usuario prefiere menos movimiento. */
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Define el fondo, el color del texto y la tipografía general de la página. */
+body {
+    background: #ecebea;
+    color: #000;
+    font-family: Texto, Arial, sans-serif;
+}
+
+/* Aplica un degradado y establece el color del texto de la navegación. */
+.site-nav {
+    background: linear-gradient(90deg, #53d8db, #0757ba);
+    color: #111;
+}
+
+/* Crea un lienzo con proporción configurable y oculta el contenido que sobresale. */
+.lienzo {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+}
+
+.trabajos {
+    --ratio: 1348 / 880;
+    max-width: 1348px;
+    margin-inline: auto;
+}
+
+.trabajos .portada-trabajos {
+    left: 57.48%;
+    top: 0;
+    width: 39.08%;
+    height: 84.91%;
+}
+
+.trabajos .titulo-trabajos,
+.trabajos .subtitulo-trabajos {
+    left: 3.72%;
+    width: 52.35%;
+    font-family: Titulos, serif;
+    font-size: clamp(16px, 7.913vw, 128px);
+}
+
+.trabajos .titulo-trabajos {
+    top: 2%;
+}
+
+.trabajos .subtitulo-trabajos {
+    top: 12.5%;
+}
+
+.trabajos .leyenda-portada,
+.trabajos .leyenda-video {
+    font-family: Texto, serif;
+    font-size: clamp(16px, 1.583vw, 25.6px);
+}
+
+.trabajos .leyenda-portada {
+    left: 57.64%;
+    top: 86%;
+    width: 27.49%;
+}
+
+.trabajos .leyenda-video {
+    left: 3.72%;
+    top: 79%;
+    width: 38.70%;
+}
+
+.trabajos .duracion-video {
+    left: 24.25%;
+    top: 71.13%;
+    width: 2.50%;
+    font-family: Texto, serif;
+    font-size: clamp(16px, 0.890vw, 14.4px);
+}
+
+/* Posiciona textos e imágenes sobre el lienzo y permite ajustar el contenido largo. */
+.texto,
+.foto {
+    position: absolute;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+/* Conserva los saltos de línea del texto. */
+.texto {
+    white-space: pre-line;
+}
+
+/* Ajusta la imagen completa a su espacio sin recortarla. */
+.foto {
+    object-fit: contain;
+}
+
+/* Sitúa el reproductor y su póster interactivo dentro del lienzo. */
+.video-stage {
+    position: absolute;
+    left: 4%;
+    top: 34%;
+    width: 52%;
+    height: 43%;
+    overflow: hidden;
+    background: #000;
+}
+
+.video {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    object-fit: contain;
+}
+
+/* Sitúa el vídeo debajo del título y deja espacio para su leyenda. */
+.trabajos .video-stage {
+    top: 39%;
+    height: 38%;
+}
+
+/* Ajusta la posición y el tamaño del vídeo en las composiciones de tiempo. */
+.tiempo .video-stage {
+    left: 28%;
+    top: 20%;
+    width: 44%;
+    height: 34%;
+}
+
+.video-poster {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity .35s ease, transform .35s ease, visibility .35s ease;
+}
+
+.video-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: .82;
+    transition: transform .45s ease;
+}
+
+.video-poster:hover img {
+    transform: scale(1.035);
+}
+
+.video-poster.is-playing {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-play-icon {
+    position: relative;
+    z-index: 1;
+    width: 72px;
+    height: 72px;
+    border: 1px solid rgb(255 255 255 / 90%);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 35%);
+}
+
+.video-play-icon::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 28px;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 20px solid #fff;
+}
+
+.video-status:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    inset: auto 1rem 1rem;
+    margin: 0;
+    padding: .5rem .75rem;
+    background: rgb(0 0 0 / 75%);
+    color: #fff;
+    font: 14px/1.4 Arial, sans-serif;
+}
+
+/* Añade espacio y color al aviso informativo. */
+.aviso {
+    padding: 12px 6%;
+    margin: 0;
+    font-size: 14px;
+    color: #c9a3ff;
+}
+
+/* Alinea a la derecha el enlace a servicios y añade espacio interior. */
+.enlace-servicios {
+    text-align: right;
+    padding: 15px 5%;
+}
+
+@media(max-width:767px) {
+    /* En móvil, apila el contenido y deja que el lienzo crezca según su contenido. */
+    .lienzo {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 30px 24px;
+        gap: 24px;
+        overflow: visible;
+    }
+
+    .lienzo.inicio {
+        gap: 0;
+        padding-top: 40px;
+    }
+
+    /* Devuelve textos, imágenes y vídeos al flujo normal y adapta sus dimensiones. */
+    .texto,
+    .foto,
+    .video-stage {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .video-stage {
+        position: relative !important;
+        aspect-ratio: 16 / 9;
+    }
+
+    .video-stage .video {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+    }
+
+    /* Aumenta el tamaño del texto para facilitar la lectura en móvil. */
+    .texto {
+        font-size: 22px !important;
+    }
+
+    .texto.texto-titulo {
+        font-size: clamp(60px, 16.8vw, 120px) !important;
+    }
+
+    .inicio .foto-espectaculo { margin-bottom: 86px; }
+    .inicio .nombre,
+    .inicio .especialidad {
+        text-align: center;
+    }
+
+    .inicio .nombre { margin-bottom: 7px; }
+    .inicio .especialidad { margin-bottom: 44px; }
+    .inicio .titulo-portfolio { margin-bottom: 29px; }
+    .inicio .foto-ciudad,
+    .inicio .enlace-lienzo,
+    .inicio .contacto-lienzo {
+        text-align: center;
+    }
+
+    .inicio .foto-ciudad { margin-bottom: 29px; }
+    .inicio .enlace-lienzo { margin-bottom: 29px; }
+
+    .texto.texto-datos {
+        font-size: clamp(22px, 4.1vw, 29.3px) !important;
+    }
+
+    .texto.texto-enlace {
+        font-size: clamp(14px, 2.6vw, 18.7px) !important;
+    }
+
+    /* Limita la altura de las imágenes en móvil y conserva su contenido completo. */
+    .foto {
+        max-height: 420px;
+        object-fit: contain;
+    }
+}

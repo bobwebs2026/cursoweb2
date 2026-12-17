@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!--Hola Robert, si quieres saber lo que es un comentario y que deberías con
+  el código css que sigue a estas líneas, ve a la página el-tiempo.html y lee
+  el comentario allí presente.
+  Cuando termines de ejecutar allí lo que te propongo, visita todas las páginas
+  de este sitio web y haz lo mismo.-->
+  <style>
+    .inicio {
+      --ratio: 1348 / 880;
+    }
+
+    .foto-espectaculo {
+      left: 1.74%;
+      top: 4.4%;
+      width: 44.07%;
+      height: 44.57%;
+    }
+
+    .titulo-portfolio {
+      left: 50%;
+      top: 9.75%;
+      width: 46.4%;
+    }
+
+    .foto-ciudad {
+      left: 53.22%;
+      top: 31.58%;
+      width: 44.07%;
+      height: 44.57%;
+    }
+
+    .enlace-lienzo {
+      left: 75.02%;
+      top: 75.96%;
+      width: 20.79%;
+    }
+
+    .nombre {
+      left: 16.17%;
+      top: 61.56%;
+      width: 15.2%;
+    }
+
+    .especialidad {
+      left: 16.17%;
+      top: 65.5%;
+      width: 15.2%;
+    }
+
+    .contacto-lienzo {
+      left: 78.89%;
+      top: 81.55%;
+      width: 17.61%;
+    }
+
+    .texto-titulo {
+      font-size: clamp(16px, 8.79vw, 120px);
+      font-family: Titulos, serif;
+      font-weight: 400;
+      line-height: .857;
+      margin: 0;
+      text-transform: uppercase;
+      white-space: normal;
+    }
+
+    .inicio .foto {
+      object-fit: cover;
+    }
+
+    .texto-titulo span {
+      display: block;
+    }
+
+    .texto-enlace {
+      font-size: clamp(14px, 1.367vw, 22.4px);
+      font-family: Texto, serif;
+    }
+
+    .texto-datos {
+      font-size: clamp(16px, 2.15vw, 35.2px);
+      font-family: Texto, serif;
+      line-height: 1.18;
+    }
+
+    .texto-contacto {
+      font-size: clamp(14px, 1.172vw, 19.2px);
+      font-family: Texto, serif;
+      line-height: 1.175;
+    }
+
+    .boton-servicios {
+      display: inline-block;
+      color: inherit;
+      text-decoration: none;
+      line-height: 1.375;
+    }
+
+    .boton-servicios:hover {
+      text-decoration: underline;
+    }
+
+    .texto-contacto {
+      color: #a8a8a8;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  </style>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Menú de navegación. Los enlaces son relativos a esta carpeta. -->
+  <nav class="navbar site-nav" aria-label="Navegación principal">
+    <div class="container-fluid">
+      <button class="navbar-toggler ms-auto" type="button" aria-controls="menu-principal" aria-expanded="false"
+        aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="navbar-collapse justify-content-end" id="menu-principal">
+        <div class="navbar-nav">
+          <a class="nav-link active" href="index.html" aria-current="page">Inicio</a>
+          <a class="nav-link" href="paginas/sobre-mi.html">Sobre mi</a>
+          <a class="nav-link" href="paginas/trabajos.html">Trabajos previos</a>
+          <a class="nav-link" href="paginas/el-tiempo.html">El tiempo (Demo reel)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main id="contenido">
+    <section class="lienzo inicio" aria-label="Portfolio creativo de Robert Arocha">
+      <img class="foto foto-espectaculo" src="img/espectaculo.jpg" alt="Espectáculo">
+      <div class="texto nombre texto-datos">Robert Arocha</div>
+      <div class="texto especialidad texto-datos">Fotografía</div>
+      <h1 class="texto titulo-portfolio texto-titulo">
+        <span>Portfolio</span>
+        <span>Creativo</span>
+      </h1>
+      <img class="foto foto-ciudad" src="img/ciudad-nocturna.jpg" alt="Ciudad de noche">
+      <a class="texto enlace-lienzo texto-enlace boton-servicios"
+        href="https://plantilla-restaurantes.mesacreativa3.workers.dev" target="_blank" rel="noopener noreferrer">Mis
+        servicios ➔</a>
+      <div class="texto contacto-lienzo texto-contacto">Work with Me</div>
+    </section>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+IMÁGENES INCLUIDAS
+
+img/ciudad-nocturna.jpg
+img/espectaculo.jpg
+img/retrato.jpg
+img/portada-revista.jpg
+img/escuela.jpg
+img/semaforo.jpg
+
+Para sustituir una imagen, guarda la nueva en img con el mismo nombre y extensión. Si cambias la extensión, modifica también la ruta en HTML. No basta con renombrar .png como .jpg. Activa Mostrar extensiones de archivo en Windows.
+
+portada-revista.jpg también se utiliza como póster de «Lo que dejamos salir»; semaforo.jpg es el póster de «El Tiempo».

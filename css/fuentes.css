@@ -1,0 +1,7 @@
+/* Tipografías recuperadas de la web de referencia. Alternativas en estilos.css. */
+@font-face { font-family: "Texto"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fuentes/texto-700.woff") format("woff"); }
+@font-face { font-family: "Titulos"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fuentes/titulos-700.woff") format("woff"); }
+@font-face { font-family: "Texto"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fuentes/texto-400.woff") format("woff"); }
+@font-face { font-family: "Titulos"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fuentes/titulos-400.woff") format("woff"); }
+@font-face { font-family: "Interfaz"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fuentes/interfaz-400.woff") format("woff"); }
+@font-face { font-family: "Interfaz"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fuentes/interfaz-700.woff") format("woff"); }

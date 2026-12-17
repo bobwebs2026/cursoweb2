@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sobre Mi">
+  <title>Sobre Mi</title>
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/fuentes.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <!--Hola Robert, si quieres saber lo que es un comentario y que deberías con
+  el código css que sigue a estas líneas, ve a la página el-tiempo.html y lee
+  el comentario allí presente.
+  Cuando termines de ejecutar allí lo que te propongo, visita todas las páginas
+  de este sitio web y haz lo mismo.-->
+  <style>
+    :root {
+      --blanco-hueso: #f3efe9;
+      --beige: #d8c6ae;
+      --marron: #5b4638;
+      --marron-oscuro: #2a211d;
+      --gris: #6c625d;
+      --linea: rgba(42, 33, 29, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--blanco-hueso);
+      color: var(--marron-oscuro);
+      font-family: Texto, serif;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      background: var(--marron-oscuro);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      z-index: 20;
+      border-radius: 0 0 0.5rem 0.5rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    main {
+      min-height: calc(100vh - 72px);
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .sobre-mi-hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 0;
+    }
+
+    .sobre-mi-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.02fr) minmax(300px, 1.18fr);
+      gap: clamp(2rem, 4vw, 6rem);
+      align-items: center;
+    }
+
+    .foto-panel {
+      position: relative;
+      min-height: clamp(390px, 58vw, 760px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .foto-marco {
+      position: relative;
+      width: min(86%, 560px);
+      height: min(92%, 700px);
+      border-radius: 1.8rem 1.8rem 1.8rem 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(89, 69, 59, 0.1), rgba(89, 69, 59, 0.32));
+      box-shadow: 0 32px 60px rgba(33, 22, 18, 0.18);
+    }
+
+    .foto-marco::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 1.25rem 1.25rem 1.25rem 0;
+      pointer-events: none;
+    }
+
+    .foto-marco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: saturate(0.9) contrast(1.02);
+    }
+
+    .texto-panel {
+      position: relative;
+      padding: clamp(1rem, 3vw, 2.5rem) 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .titulo-sobre-mi {
+      margin: 0;
+      font-family: Titulos, serif;
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--marron-oscuro);
+      text-transform: uppercase;
+    }
+
+    .subtitulo {
+      margin: 1.4rem 0 1.4rem;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      color: var(--marron);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: Titulos, serif;
+    }
+
+    .descripcion {
+      max-width: 38rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+      line-height: 1.7;
+      color: rgba(42, 33, 29, 0.9);
+      margin: 0;
+    }
+
+    .descripcion strong {
+      font-weight: 700;
+      color: var(--marron);
+    }
+
+    .microdatos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--linea);
+      max-width: 42rem;
+    }
+
+    .microdatos span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+
+    .microdatos span::before {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--beige);
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(216, 198, 174, 0.25);
+    }
+
+    @media (max-width: 767.98px) {
+      .sobre-mi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .foto-panel {
+        order: 1;
+        min-height: 420px;
+      }
+
+      .texto-panel {
+        order: 2;
+        text-align: center;
+      }
+
+      .descripcion,
+      .microdatos {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .microdatos {
+        justify-content: center;
+      }
+    }
+  </style>
+  <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <nav class="navbar site-nav" aria-label="Navegación principal">
+    <div class="container-fluid">
+      <button class="navbar-toggler ms-auto" type="button" aria-controls="menu-principal" aria-expanded="false"
+        aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="navbar-collapse justify-content-end" id="menu-principal">
+        <div class="navbar-nav">
+          <a class="nav-link" href="../index.html">Inicio</a>
+          <a class="nav-link active" href="../paginas/sobre-mi.html" aria-current="page">Sobre mi</a>
+          <a class="nav-link" href="../paginas/trabajos.html">Trabajos previos</a>
+          <a class="nav-link" href="../paginas/el-tiempo.html">El tiempo (Demo reel)</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <section class="sobre-mi-hero" aria-labelledby="titulo-sobre-mi">
+      <div class="sobre-mi-grid">
+        <div class="foto-panel">
+          <div class="foto-marco">
+            <img src="../img/retrato.jpg" alt="Retrato del fotógrafo Robert">
+          </div>
+        </div>
+
+        <div class="texto-panel">
+          <span class="eyebrow">Fotografía artística</span>
+          <h1 id="titulo-sobre-mi" class="titulo-sobre-mi">Sobre<br>mi</h1>
+          <div class="subtitulo">Paisajes • Arte • Miradas</div>
+          <p class="descripcion">
+            Comencé mi carrera en la <strong>fotografía de paisajes</strong> y, más adelante, me dediqué a la
+            <strong>fotografía artística</strong>. Me fascinaban las técnicas fotográficas y la forma de contar
+            historias a
+            través de la luz, el color y la composición. Mi propósito fue mostrar más de ello al mundo.
+          </p>
+
+          <div class="microdatos" aria-label="Datos del fotógrafo">
+            <span>Desde 2015</span>
+            <span>España</span>
+            <span>Artista visual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+WEB EDITABLE PARA LA PRÁCTICA
+
+1. Extrae toda la carpeta del ZIP.
+2. Abre index.html con el navegador.
+3. Edita los textos en los archivos HTML. Las páginas interiores están en paginas.
+4. Cambia colores, tamaños y distribución en css/estilos.css.
+5. Consulta IMAGENES.txt para sustituir fotografías.
+6. La navegación se despliega desde el botón superior en móvil y aparece en línea en pantallas medianas y grandes. Ambos vídeos comienzan automáticamente sin sonido. El vídeo de «Trabajos previos» muestra su póster al terminar; «El Tiempo» no muestra póster.
+7. Guarda y pulsa Ctrl+F5 para revisar.
+8. Para publicar, sube index.html y todas las carpetas manteniendo su estructura.
+
+HTML, CSS, JavaScript y Bootstrap 5.3.8. Bootstrap, fuentes, fotografías y vídeos están incluidos y funcionan sin conexión. Los enlaces a otras webs necesitan Internet. No hay servidor ni sistema de reservas. Los contactos de ejemplo deben sustituirse antes de usarlos.
+
+Reconstrucción editable del diseño publicado, no exportación oficial de Canva. Puede haber diferencias de espaciado, recorte y adaptación a móvil.
